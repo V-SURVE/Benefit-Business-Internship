@@ -1,0 +1,19 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node / frontend (if added later)
+node_modules/
+dist/
+build/
+
+# Python / backend (if added later)
+__pycache__/
+*.py[cod]
+.env
+venv/
+.venv/
+
+# IDE / editor
+.vscode/
+.idea/

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Candidate Details{% endblock %}
+{% block content %}
+  <h2>{{ candidate.full_name }}</h2>
+  <p><strong>Email:</strong> {{ candidate.email }} | <strong>Phone:</strong> {{ candidate.phone }}</p>
+  <p><strong>Qualification:</strong> {{ candidate.qualification }} | <strong>Experience:</strong> {{ candidate.experience_years }} yrs</p>
+  <p><strong>Skills:</strong> {{ candidate.skills }} | <strong>Status:</strong> {{ candidate.status }}</p>
+  {% if candidate.resume_path %}
+    <p><a href="{{ url_for('download_resume', filename=candidate.resume_path) }}" target="_blank">Open Uploaded Resume</a></p>
+  {% endif %}
+
+  <h3>Interviews</h3>
+  <table>
+    <thead>
+      <tr><th>Job</th><th>Location</th><th>Date</th><th>Time</th><th>Interviewer</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for i in interviews %}
+      <tr>
+        <td>{{ i.job_title }}</td>
+        <td>{{ i.job_location }}</td>
+        <td>{{ i.interview_date }}</td>
+        <td>{{ i.interview_time }}</td>
+        <td>{{ i.interviewer_name }}</td>
+        <td>{{ i.status }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">No interviews for this candidate.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

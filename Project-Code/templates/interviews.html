@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Interviews{% endblock %}
+{% block content %}
+  <h2>Interview Management</h2>
+  <form class="box" method="post">
+    <h3>Schedule Interview</h3>
+    <select name="job_id" required>
+      <option value="">Select Job</option>
+      {% for j in jobs %}
+        <option value="{{ j.job_id }}">{{ j.title }} ({{ j.status }})</option>
+      {% endfor %}
+    </select>
+    <select name="candidate_id" required>
+      <option value="">Select Candidate</option>
+      {% for c in candidates %}
+        <option value="{{ c.candidate_id }}">{{ c.full_name }}</option>
+      {% endfor %}
+    </select>
+    <input name="interviewer_name" placeholder="Interviewer Name">
+    <input name="interview_date" type="date" required>
+    <input name="interview_time" type="time" required>
+    <input name="remarks" placeholder="Remarks">
+    <button type="submit">Schedule</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr><th>Candidate</th><th>Job</th><th>Date</th><th>Time</th><th>Interviewer</th><th>Status</th><th>Outcome</th></tr>
+    </thead>
+    <tbody>
+      {% for i in interviews %}
+      <tr>
+        <td>{{ i.candidate_name }}</td>
+        <td>{{ i.job_title }}</td>
+        <td>{{ i.interview_date }}</td>
+        <td>{{ i.interview_time }}</td>
+        <td>{{ i.interviewer_name }}</td>
+        <td>{{ i.status }}</td>
+        <td>
+          <form method="post" action="{{ url_for('update_interview_outcome', interview_id=i.interview_id) }}">
+            <select name="status">
+              {% for st in ['Scheduled', 'Selected', 'Rejected', 'On Hold'] %}
+                <option value="{{ st }}" {% if i.status == st %}selected{% endif %}>{{ st }}</option>
+              {% endfor %}
+            </select>
+            <button type="submit">Save</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">No interviews scheduled.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

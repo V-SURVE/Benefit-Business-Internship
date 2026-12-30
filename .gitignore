@@ -13,6 +13,8 @@ __pycache__/
 .env
 venv/
 .venv/
+Project-Code/uploads/resumes/*
+!Project-Code/uploads/resumes/.gitkeep
 
 # IDE / editor
 .vscode/

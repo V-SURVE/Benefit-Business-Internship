@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Recruitment Dashboard{% endblock %}
+{% block content %}
+  <h2>Recruitment Dashboard</h2>
+  <div class="cards">
+    <div class="card"><strong>Total Jobs</strong><div>{{ stats.total_jobs }}</div></div>
+    <div class="card"><strong>Total Candidates</strong><div>{{ stats.total_candidates }}</div></div>
+    <div class="card"><strong>Interviews Scheduled</strong><div>{{ stats.interviews_scheduled }}</div></div>
+    <div class="card"><strong>Selected Candidates</strong><div>{{ stats.selected_candidates }}</div></div>
+    <div class="card"><strong>Pending Applications</strong><div>{{ stats.pending_applications }}</div></div>
+  </div>
+  <h3>Recent Interviews</h3>
+  <table>
+    <thead>
+      <tr><th>Candidate</th><th>Job</th><th>Date</th><th>Time</th><th>Interviewer</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for row in recent_interviews %}
+      <tr>
+        <td>{{ row.candidate_name }}</td>
+        <td>{{ row.job_title }}</td>
+        <td>{{ row.interview_date }}</td>
+        <td>{{ row.interview_time }}</td>
+        <td>{{ row.interviewer_name }}</td>
+        <td>{{ row.status }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">No interviews scheduled yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Recruitment{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; display: flex; background: #f5f6f8; }
+    nav { width: 220px; background: #1f2937; color: #fff; min-height: 100vh; padding: 20px; }
+    nav a { display: block; color: #e5e7eb; text-decoration: none; padding: 10px 0; }
+    nav a:hover { color: #fff; }
+    main { flex: 1; padding: 24px; }
+    .flash { padding: 10px 14px; margin-bottom: 16px; border-radius: 6px; background: #e0f2fe; }
+    .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }
+    .card { background: #fff; padding: 16px; border-radius: 8px; border: 1px solid #e5e7eb; }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 12px; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; }
+    form.box { background: #fff; padding: 16px; border-radius: 8px; border: 1px solid #e5e7eb; margin-bottom: 20px; }
+    input, select, textarea, button { margin: 4px 0 10px; padding: 6px 8px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h3>Recruitment</h3>
+    <a href="{{ url_for('recruitment_dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('jobs_page') }}">Jobs</a>
+    <a href="{{ url_for('candidates_page') }}">Candidates</a>
+    <a href="{{ url_for('interviews_page') }}">Interviews</a>
+  </nav>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash">{{ category }}: {{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

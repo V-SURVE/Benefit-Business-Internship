@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Candidates{% endblock %}
+{% block content %}
+  <h2>Candidate Management</h2>
+  <form class="box" method="post" enctype="multipart/form-data">
+    <h3>Register Candidate</h3>
+    <input name="full_name" placeholder="Full Name" required>
+    <input name="email" type="email" placeholder="Email">
+    <input name="phone" placeholder="Phone">
+    <input name="qualification" placeholder="Qualification">
+    <input name="experience_years" type="number" step="0.5" value="0" placeholder="Experience (years)">
+    <input name="skills" placeholder="Skills (e.g. Python, SQL)">
+    <input name="resume" type="file" accept=".pdf,.doc,.docx">
+    <button type="submit">Register</button>
+  </form>
+
+  <form class="box" method="get">
+    <h3>Search &amp; Filter</h3>
+    <input name="skill" value="{{ filters.skill }}" placeholder="Skill or Name">
+    <input name="qualification" value="{{ filters.qualification }}" placeholder="Qualification">
+    <input name="min_exp" type="number" step="0.5" value="{{ filters.min_exp }}" placeholder="Min Experience">
+    <button type="submit">Filter</button>
+    <a href="{{ url_for('candidates_page') }}">Reset</a>
+  </form>
+
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Qualification</th><th>Exp (yrs)</th><th>Skills</th><th>Status</th><th>Resume</th><th>Profile</th></tr>
+    </thead>
+    <tbody>
+      {% for c in candidates %}
+      <tr>
+        <td>{{ c.full_name }}</td>
+        <td>{{ c.qualification }}</td>
+        <td>{{ c.experience_years }}</td>
+        <td>{{ c.skills }}</td>
+        <td>{{ c.status }}</td>
+        <td>
+          {% if c.resume_path %}
+            <a href="{{ url_for('download_resume', filename=c.resume_path) }}" target="_blank">View Resume</a>
+          {% else %}
+            None
+          {% endif %}
+        </td>
+        <td>
+  <a href="{{ url_for('candidate_detail', candidate_id=c.candidate_id) }}">Details</a>
+  <form method="post" action="{{ url_for('delete_candidate', candidate_id=c.candidate_id) }}" style="display:inline;">
+    <button type="submit">Delete</button>
+  </form>
+</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">No candidates found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
